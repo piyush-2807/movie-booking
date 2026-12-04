@@ -102,19 +102,30 @@ async function confirmPayment(payment_reference, status, user_id)
         );
 
         // 7. Update only seats belonging to this hold
-        if(s1.rows.length > 0)
+        if(status === "success")
         {
-            const stat = (status === "success") ? "booked" : "available";
-
             await client.query(
-                `UPDATE show_seats SET status = $1
-                 WHERE id IN (
-                     SELECT hi.show_seat_id
-                     FROM hold_items hi
-                     WHERE hi.hold_id = $2
-                 )
-                 AND status = 'held'`,
-                [stat, hold_id]
+            `UPDATE show_seats SET status = 'booked'
+            WHERE id IN (
+            SELECT hi.show_seat_id
+            FROM hold_items hi
+            WHERE hi.hold_id = $1
+            )
+            AND status = 'held'`,
+            [hold_id]
+            );
+        }
+        else
+        {
+            await client.query(
+            `UPDATE show_seats SET status = 'available'
+            WHERE id IN (
+            SELECT hi.show_seat_id
+            FROM hold_items hi
+            WHERE hi.hold_id = $1
+            )
+            AND status = 'held'`,
+            [hold_id]
             );
         }
 
