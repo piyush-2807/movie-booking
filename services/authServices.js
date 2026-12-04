@@ -30,7 +30,7 @@ async function signupUser (userData){
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
     const tokenHash = hashToken(refreshToken);
-    const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
     
     await pool.query(`
         INSERT INTO refresh_tokens (user_id,token_hash,expires_at)
@@ -69,7 +69,7 @@ async function loginUser(userData){
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
     const tokenHash = hashToken(refreshToken);
-    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
     
     await pool.query(`
         INSERT INTO refresh_tokens (user_id,token_hash,expires_at)
@@ -130,7 +130,7 @@ async function refreshUser(currToken){
 
         const accessToken = generateAccessToken(res.rows[0]);
         const refreshToken = generateRefreshToken(res.rows[0]);
-        const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+        const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
         await client.query(
             `INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
             VALUES ($1,$2,$3)`,

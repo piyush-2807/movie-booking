@@ -18,13 +18,13 @@ async function signupController(req,res){
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 5 * 60 * 1000
+            maxAge: 30 * 60 * 1000
         });
         res.cookie("refreshToken", refreshToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 15 * 60 * 1000
+            maxAge: 60 * 60 * 1000
         });
         res.status(201).json({
             success: true,
@@ -49,13 +49,13 @@ async function loginController(req,res){
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
-        maxAge: 5 * 60 * 1000
+        maxAge: 30 * 60 * 1000
     });
     res.cookie("refreshToken", refreshToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
-        maxAge: 15 * 60 * 1000
+        maxAge: 60 * 60 * 1000
     });
     res.status(200).json({
         success: true,
@@ -82,13 +82,13 @@ async function refreshTokenController(req,res){
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 5 * 60 * 1000
+            maxAge: 30 * 60 * 1000
         });
         res.cookie("refreshToken", refresh_Token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 15 * 60 * 1000
+            maxAge: 60 * 60 * 1000
         });
         return res.status(201).json({
             success: true,

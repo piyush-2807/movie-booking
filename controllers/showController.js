@@ -3,7 +3,7 @@ async function showSeatsController(req,res)
 {
     const show_id = req.params?.showId;
     if(!show_id)
-    {
+    { 
         const error = new Error("Kindly provide show id");
         error.statusCode = 401;
         throw error;
